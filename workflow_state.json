@@ -1,0 +1,91 @@
+{
+  "workflow_created": true,
+  "agents_created": true,
+  "knowledge_bases_created": true,
+  "manager_agent": {
+    "name": "RFX Orchestrator Agent",
+    "agent_id": "697a6ce0661cf9629c803471",
+    "role": "Manager",
+    "model": "gpt-4.1",
+    "provider": "OpenAI"
+  },
+  "sub_agents": [
+    {
+      "name": "Requirement Extraction Agent",
+      "agent_id": "697a6c3cde27522f82687fc7",
+      "role": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "has_knowledge_base": false
+    },
+    {
+      "name": "Category Intelligence Agent",
+      "agent_id": "697a6c59de27522f82687fc8",
+      "role": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "has_knowledge_base": true,
+      "knowledge_base": {
+        "name": "Category Templates KB",
+        "rag_id": "697a6c2a115a3970d174385a",
+        "rag_name": "categorytemplateskbqw0j"
+      }
+    },
+    {
+      "name": "Compliance & Policy Agent",
+      "agent_id": "697a6c73e9dfd004f50c98c9",
+      "role": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "has_knowledge_base": true,
+      "knowledge_base": {
+        "name": "Compliance Policies KB",
+        "rag_id": "697a6c2bb8b4bafdd04146cb",
+        "rag_name": "compliancepolicieskbcztj"
+      }
+    },
+    {
+      "name": "Drafting Agent",
+      "agent_id": "697a6c91de27522f82687fd0",
+      "role": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "has_knowledge_base": true,
+      "knowledge_base": {
+        "name": "Past Proposals & Clause Library KB",
+        "rag_id": "697a6c2bb8b4bafdd04146cc",
+        "rag_name": "pastproposalsclauselibrarykbjay8"
+      }
+    },
+    {
+      "name": "Review & Quality Agent",
+      "agent_id": "697a6cbade27522f82687fd1",
+      "role": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "has_knowledge_base": false
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "name": "Category Templates KB",
+      "rag_id": "697a6c2a115a3970d174385a",
+      "collection_name": "categorytemplateskbqw0j",
+      "description": "Category-specific templates and best practices"
+    },
+    {
+      "name": "Compliance Policies KB",
+      "rag_id": "697a6c2bb8b4bafdd04146cb",
+      "collection_name": "compliancepolicieskbcztj",
+      "description": "Regulatory requirements and compliance frameworks"
+    },
+    {
+      "name": "Past Proposals & Clause Library KB",
+      "rag_id": "697a6c2bb8b4bafdd04146cc",
+      "collection_name": "pastproposalsclauselibrarykbjay8",
+      "description": "Past successful proposals and reusable clauses"
+    }
+  ],
+  "total_agents": 6,
+  "creation_timestamp": "2026-01-28T00:00:00Z"
+}

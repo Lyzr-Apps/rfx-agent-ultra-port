@@ -1,0 +1,117 @@
+{
+  "agent_name": "Requirement Extraction Agent",
+  "agent_id": "697a6c3cde27522f82687fc7",
+  "agent_purpose": "parser",
+  "description": "Extracts structured requirements from RFX documents including category, scope, budget, timeline, compliance needs, and identifies missing inputs",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "extracted_fields": {
+        "category": "string",
+        "scope": "string",
+        "budget": "string",
+        "timeline": "string",
+        "compliance_needs": [
+          "any"
+        ],
+        "evaluation_criteria": [
+          "any"
+        ],
+        "submission_requirements": [
+          "any"
+        ]
+      },
+      "missing_inputs": [
+        "string"
+      ],
+      "clarifying_questions": [
+        "string"
+      ],
+      "document_summary": "string",
+      "confidence_score": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "extracted_fields": {
+        "category": "",
+        "scope": "",
+        "budget": "",
+        "timeline": "",
+        "compliance_needs": [],
+        "evaluation_criteria": [],
+        "submission_requirements": []
+      },
+      "missing_inputs": [
+        "No information provided regarding project category.",
+        "Scope of work and deliverables are not described.",
+        "Budget constraints and financial requirements are missing.",
+        "Timeline, milestones, and deadlines are not specified.",
+        "Compliance and regulatory requirements are not mentioned.",
+        "Evaluation criteria are absent.",
+        "Submission requirements are not specified."
+      ],
+      "clarifying_questions": [
+        "What is the project category (e.g., IT, Marketing, Logistics, Facilities)?",
+        "Can you provide a detailed scope of work and list of deliverables?",
+        "Is there a defined budget or financial constraint for this project?",
+        "What is the expected timeline, including key milestones and deadlines?",
+        "Are there any compliance or regulatory requirements that must be considered?",
+        "What criteria will be used to evaluate proposals?",
+        "What are the submission requirements for the proposal?"
+      ],
+      "document_summary": "No substantial information was provided in the sample text, so no fields could be extracted. The input appears to be a test query without relevant RFX content.",
+      "confidence_score": 0.1
+    },
+    "metadata": {
+      "agent_name": "Requirement Extraction Agent",
+      "timestamp": "2024-06-13T01:23:54Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T20:10:26.802811",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "extracted_fields": {
+        "category": "",
+        "scope": "",
+        "budget": "",
+        "timeline": "",
+        "compliance_needs": [],
+        "evaluation_criteria": [],
+        "submission_requirements": []
+      },
+      "missing_inputs": [
+        "No information provided regarding project category.",
+        "Scope of work and deliverables are not described.",
+        "Budget constraints and financial requirements are missing.",
+        "Timeline, milestones, and deadlines are not specified.",
+        "Compliance and regulatory requirements are not mentioned.",
+        "Evaluation criteria are absent.",
+        "Submission requirements are not specified."
+      ],
+      "clarifying_questions": [
+        "What is the project category (e.g., IT, Marketing, Logistics, Facilities)?",
+        "Can you provide a detailed scope of work and list of deliverables?",
+        "Is there a defined budget or financial constraint for this project?",
+        "What is the expected timeline, including key milestones and deadlines?",
+        "Are there any compliance or regulatory requirements that must be considered?",
+        "What criteria will be used to evaluate proposals?",
+        "What are the submission requirements for the proposal?"
+      ],
+      "document_summary": "No substantial information was provided in the sample text, so no fields could be extracted. The input appears to be a test query without relevant RFX content.",
+      "confidence_score": 0.1
+    },
+    "metadata": {
+      "agent_name": "Requirement Extraction Agent",
+      "timestamp": "2024-06-13T01:23:54Z"
+    }
+  }
+}

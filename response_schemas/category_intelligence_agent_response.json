@@ -1,0 +1,94 @@
+{
+  "agent_name": "Category Intelligence Agent",
+  "agent_id": "697a6c59de27522f82687fc8",
+  "agent_purpose": "analyzer",
+  "description": "Applies category-specific best practices including template structure, standard clauses, regional considerations, and recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "category_classification": {
+        "primary_category": "string",
+        "sub_categories": [
+          "any"
+        ],
+        "region": "string"
+      },
+      "template_structure": {
+        "sections": [
+          "any"
+        ],
+        "mandatory_sections": [
+          "any"
+        ],
+        "optional_sections": [
+          "any"
+        ]
+      },
+      "standard_clauses": [
+        "any"
+      ],
+      "best_practices": [
+        "any"
+      ],
+      "regional_considerations": [
+        "any"
+      ],
+      "recommendations": [
+        "any"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "category_classification": {
+        "primary_category": "",
+        "sub_categories": [],
+        "region": ""
+      },
+      "template_structure": {
+        "sections": [],
+        "mandatory_sections": [],
+        "optional_sections": []
+      },
+      "standard_clauses": [],
+      "best_practices": [],
+      "regional_considerations": [],
+      "recommendations": []
+    },
+    "metadata": {
+      "agent_name": "Category Intelligence Agent",
+      "timestamp": "2024-06-13T21:07:54Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T20:12:08.406008",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "category_classification": {
+        "primary_category": "",
+        "sub_categories": [],
+        "region": ""
+      },
+      "template_structure": {
+        "sections": [],
+        "mandatory_sections": [],
+        "optional_sections": []
+      },
+      "standard_clauses": [],
+      "best_practices": [],
+      "regional_considerations": [],
+      "recommendations": []
+    },
+    "metadata": {
+      "agent_name": "Category Intelligence Agent",
+      "timestamp": "2024-06-13T21:07:54Z"
+    }
+  }
+}

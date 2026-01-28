@@ -1,0 +1,108 @@
+{
+  "agent_name": "Compliance & Policy Agent",
+  "agent_id": "697a6c73e9dfd004f50c98c9",
+  "test_message": "Add compliance requirements for an IT services RFP that must meet SOC2, GDPR, and ISO 27001 standards",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-28T20:12:30.296194",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "regulatory_requirements": [
+        {
+          "regulation": "SOC2",
+          "description": "Service Organization Control 2 (SOC2) is a framework for managing customer data based on five trust service criteria: security, availability, processing integrity, confidentiality, and privacy.",
+          "required_clauses": [
+            "The service provider must maintain effective controls to ensure security, availability, processing integrity, confidentiality, and privacy of customer data.",
+            "Auditor-issued SOC2 Type II compliance reports must be provided annually.",
+            "Immediate notification of any loss of SOC2 certification or significant audit findings."
+          ],
+          "applicability": "Mandatory for all IT services involving storage, processing, or transmission of customer data."
+        },
+        {
+          "regulation": "GDPR",
+          "description": "General Data Protection Regulation (GDPR) is an EU regulation that governs how personal data is collected, processed, and stored.",
+          "required_clauses": [
+            "Explicit commitment to comply with GDPR provisions in data collection, processing, and transfer.",
+            "Appoint a Data Protection Officer (DPO) if required by GDPR.",
+            "Data breach notification to Controller within 72 hours.",
+            "Subject access, rectification, erasure, restriction, portability, and objection rights.",
+            "Data processing must be performed under a documented Data Processing Agreement (DPA)."
+          ],
+          "applicability": "Mandatory for any processing of personal data of EU data subjects."
+        },
+        {
+          "regulation": "ISO 27001",
+          "description": "ISO/IEC 27001 is an international standard for information security management systems (ISMS).",
+          "required_clauses": [
+            "The service provider must maintain ISO 27001 certification and provide evidence of such certification on request.",
+            "Commitment to regular information security risk assessments and implementation of appropriate controls.",
+            "Annual third-party audit results must be shared upon request."
+          ],
+          "applicability": "Mandatory for all IT service vendors handling confidential or sensitive information."
+        }
+      ],
+      "legal_clauses": [
+        {
+          "clause_id": "SOC2-01",
+          "clause_title": "SOC2 Compliance Representation",
+          "clause_content": "The Provider warrants that it shall comply with SOC2 Trust Service Criteria and will provide, upon request, the most recent SOC2 Type II audit report. Any lapses in certification or material negative findings must be communicated to the Client within 5 business days.",
+          "mandatory": true
+        },
+        {
+          "clause_id": "GDPR-01",
+          "clause_title": "GDPR Data Processing Addendum",
+          "clause_content": "The Provider agrees to process Personal Data in accordance with GDPR and the terms of the Data Processing Agreement (DPA) as required under Article 28 of GDPR. In the event of a data breach, the Provider shall notify the Client within 72 hours.",
+          "mandatory": true
+        },
+        {
+          "clause_id": "ISO27001-01",
+          "clause_title": "ISO 27001 Certification Clause",
+          "clause_content": "The Provider maintains and agrees to provide evidence of ISO 27001 certification for the duration of the agreement. Loss of certification must be immediately reported to the Client.",
+          "mandatory": true
+        }
+      ],
+      "policy_requirements": [
+        "Ensure all subcontractors and subprocessors are SOC2, GDPR, and ISO 27001 compliant.",
+        "Regular employee training on data protection and security best practices.",
+        "Access control and audit logging mechanisms must be implemented and monitored.",
+        "Ongoing vulnerability management, including periodic penetration testing and remediation."
+      ],
+      "esg_standards": [
+        {
+          "standard": "ISO 26000 - Social Responsibility",
+          "requirements": [
+            "Respect data subjects\u2019 privacy rights and corporate social responsibility in handling personal data.",
+            "Promote ethical IT practices and transparency in engagements."
+          ]
+        }
+      ],
+      "compliance_gaps": [],
+      "conflicts": [],
+      "risk_assessment": {
+        "risk_level": "medium",
+        "identified_risks": [
+          "Potential for conflicting interpretations of compliance requirements between SOC2, GDPR, and ISO 27001.",
+          "Risk of lapses in certification or audit cycles resulting in compliance breaches.",
+          "Failure to detect or promptly report data breaches."
+        ],
+        "mitigation_strategies": [
+          "Include regular compliance reviews and reconciliations against all three standards.",
+          "Contractually require timely communication and remediation of any compliance failures.",
+          "Implement robust reporting and incident response procedures."
+        ]
+      },
+      "recommendations": [
+        "Conduct a pre-contract due diligence audit of vendor compliance certifications and processes.",
+        "Mandate periodic compliance attestations and independent audits from the service provider.",
+        "Work with legal and compliance experts to update contract terms in line with changing regulations."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance & Policy Agent",
+      "timestamp": "2024-06-10T20:23:45Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"regulatory_requirements\": [\n      {\n        \"regulation\": \"SOC2\",\n        \"description\": \"Service Organization Control 2 (SOC2) is a framework for managing customer data based on five trust service criteria: security, availability, processing integrity, confidentiality, and privacy.\",\n        \"required_clauses\": [\n          \"The service provider must maintain effective controls to ensure security, availability, processing integrity, confidentiality, and privacy of customer data.\",\n          \"Auditor-issued SOC2 Type II compliance reports must be provided annually.\",\n          \"Immediate notification of any loss of SOC2 certification or significant audit findings.\"\n        ],\n        \"applicability\": \"Mandatory for all IT services involving storage, processing, or transmission of customer data.\"\n      },\n      {\n        \"regulation\": \"GDPR\",\n        \"description\": \"General Data Protection Regulation (GDPR) is an EU regulation that governs how personal data is collected, processed, and stored.\",\n        \"required_clauses\": [\n          \"Explicit commitment to comply with GDPR provisions in data collection, processing, and transfer.\",\n          \"Appoint a Data Protection Officer (DPO) if required by GDPR.\",\n          \"Data breach notification to Controller within 72 hours.\",\n          \"Subject access, rectification, erasure, restriction, portability, and objection rights.\",\n          \"Data processing must be performed under a documented Data Processing Agreement (DPA).\"\n        ],\n        \"applicability\": \"Mandatory for any processing of personal data of EU data subjects.\"\n      },\n      {\n        \"regulation\": \"ISO 27001\",\n        \"description\": \"ISO/IEC 27001 is an international standard for information security management systems (ISMS).\",\n        \"required_clauses\": [\n          \"The service provider must maintain ISO 27001 certification and provide evidence of such certification on request.\",\n          \"Commitment to regular information security risk assessments and implementation of appropriate controls.\",\n          \"Annual third-party audit results must be shared upon request.\"\n        ],\n        \"applicability\": \"Mandatory for all IT service vendors handling confidential or sensitive information.\"\n      }\n    ],\n    \"legal_clauses\": [\n      {\n        \"clause_id\": \"SOC2-01\",\n        \"clause_title\": \"SOC2 Compliance Representation\",\n        \"clause_content\": \"The Provider warrants that it shall comply with SOC2 Trust Service Criteria and will provide, upon request, the most recent SOC2 Type II audit report. Any lapses in certification or material negative findings must be communicated to the Client within 5 business days.\",\n        \"mandatory\": true\n      },\n      {\n        \"clause_id\": \"GDPR-01\",\n        \"clause_title\": \"GDPR Data Processing Addendum\",\n        \"clause_content\": \"The Provider agrees to process Personal Data in accordance with GDPR and the terms of the Data Processing Agreement (DPA) as required under Article 28 of GDPR. In the event of a data breach, the Provider shall notify the Client within 72 hours.\",\n        \"mandatory\": true\n      },\n      {\n        \"clause_id\": \"ISO27001-01\",\n        \"clause_title\": \"ISO 27001 Certification Clause\",\n        \"clause_content\": \"The Provider maintains and agrees to provide evidence of ISO 27001 certification for the duration of the agreement. Loss of certification must be immediately reported to the Client.\",\n        \"mandatory\": true\n      }\n    ],\n    \"policy_requirements\": [\n      \"Ensure all subcontractors and subprocessors are SOC2, GDPR, and ISO 27001 compliant.\",\n      \"Regular employee training on data protection and security best practices.\",\n      \"Access control and audit logging mechanisms must be implemented and monitored.\",\n      \"Ongoing vulnerability management, including periodic penetration testing and remediation.\"\n    ],\n    \"esg_standards\": [\n      {\n        \"standard\": \"ISO 26000 - Social Responsibility\",\n        \"requirements\": [\n          \"Respect data subjects\u2019 privacy rights and corporate social responsibility in handling personal data.\",\n          \"Promote ethical IT practices and transparency in engagements.\"\n        ]\n      }\n    ],\n    \"compliance_gaps\": [],\n    \"conflicts\": [],\n    \"risk_assessment\": {\n      \"risk_level\": \"medium\",\n      \"identified_risks\": [\n        \"Potential for conflicting interpretations of compliance requirements between SOC2, GDPR, and ISO 27001.\",\n        \"Risk of lapses in certification or audit cycles resulting in compliance breaches.\",\n        \"Failure to detect or promptly report data breaches.\"\n      ],\n      \"mitigation_strategies\": [\n        \"Include regular compliance reviews and reconciliations against all three standards.\",\n        \"Contractually require timely communication and remediation of any compliance failures.\",\n        \"Implement robust reporting and incident response procedures.\"\n      ]\n    },\n    \"recommendations\": [\n      \"Conduct a pre-contract due diligence audit of vendor compliance certifications and processes.\",\n      \"Mandate periodic compliance attestations and independent audits from the service provider.\",\n      \"Work with legal and compliance experts to update contract terms in line with changing regulations.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance & Policy Agent\",\n    \"timestamp\": \"2024-06-10T20:23:45Z\"\n  }\n}"
+}

@@ -1,0 +1,201 @@
+{
+  "agent_name": "Review & Quality Agent",
+  "agent_id": "697a6cbade27522f82687fd1",
+  "agent_purpose": "analyzer",
+  "description": "Validates proposal quality with completeness checks, consistency checks, field validation, quality scores, improvement suggestions, and approval status",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "completeness_check": {
+        "all_sections_present": "boolean",
+        "missing_sections": [
+          "string"
+        ],
+        "incomplete_sections": [
+          "any"
+        ],
+        "completeness_score": "number"
+      },
+      "consistency_check": {
+        "contradictions": [
+          "any"
+        ],
+        "formatting_issues": [
+          "any"
+        ],
+        "consistency_score": "number"
+      },
+      "field_validation": {
+        "missing_required_fields": [
+          "string"
+        ],
+        "weak_content_areas": [
+          "string"
+        ],
+        "validation_score": "number"
+      },
+      "quality_score": {
+        "overall_score": "number",
+        "breakdown": {
+          "completeness": "number",
+          "consistency": "number",
+          "professionalism": "number",
+          "technical_accuracy": "number",
+          "compliance": "number",
+          "readability": "number"
+        }
+      },
+      "improvement_suggestions": [
+        {
+          "section": "string",
+          "issue": "string",
+          "suggestion": "string",
+          "priority": "string"
+        }
+      ],
+      "approval_status": "string",
+      "reviewer_notes": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "completeness_check": {
+        "all_sections_present": false,
+        "missing_sections": [
+          "Executive Summary",
+          "Introduction",
+          "Scope of Work",
+          "Technical Approach",
+          "Project Management Plan",
+          "Team and Key Personnel",
+          "Timeline and Milestones",
+          "Budget and Cost Breakdown",
+          "Risk Management",
+          "Compliance and Certifications",
+          "Quality Assurance Plan",
+          "References and Case Studies",
+          "Appendices"
+        ],
+        "incomplete_sections": [],
+        "completeness_score": 0
+      },
+      "consistency_check": {
+        "contradictions": [],
+        "formatting_issues": [],
+        "consistency_score": 0
+      },
+      "field_validation": {
+        "missing_required_fields": [
+          "All standard proposal fields"
+        ],
+        "weak_content_areas": [
+          "No data available for evaluation"
+        ],
+        "validation_score": 0
+      },
+      "quality_score": {
+        "overall_score": 0,
+        "breakdown": {
+          "completeness": 0,
+          "consistency": 0,
+          "professionalism": 0,
+          "technical_accuracy": 0,
+          "compliance": 0,
+          "readability": 0
+        }
+      },
+      "improvement_suggestions": [
+        {
+          "section": "All",
+          "issue": "No proposal sections detected",
+          "suggestion": "Please provide the full proposal content with all 13 mandatory sections for a thorough quality assurance review.",
+          "priority": "high"
+        }
+      ],
+      "approval_status": "rejected",
+      "reviewer_notes": [
+        "No proposal data was provided. Upload or paste a full sample proposal to enable a detailed review."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Review & Quality Agent",
+      "timestamp": "2024-06-09T12:16:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T20:14:06.703355",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "completeness_check": {
+        "all_sections_present": false,
+        "missing_sections": [
+          "Executive Summary",
+          "Introduction",
+          "Scope of Work",
+          "Technical Approach",
+          "Project Management Plan",
+          "Team and Key Personnel",
+          "Timeline and Milestones",
+          "Budget and Cost Breakdown",
+          "Risk Management",
+          "Compliance and Certifications",
+          "Quality Assurance Plan",
+          "References and Case Studies",
+          "Appendices"
+        ],
+        "incomplete_sections": [],
+        "completeness_score": 0
+      },
+      "consistency_check": {
+        "contradictions": [],
+        "formatting_issues": [],
+        "consistency_score": 0
+      },
+      "field_validation": {
+        "missing_required_fields": [
+          "All standard proposal fields"
+        ],
+        "weak_content_areas": [
+          "No data available for evaluation"
+        ],
+        "validation_score": 0
+      },
+      "quality_score": {
+        "overall_score": 0,
+        "breakdown": {
+          "completeness": 0,
+          "consistency": 0,
+          "professionalism": 0,
+          "technical_accuracy": 0,
+          "compliance": 0,
+          "readability": 0
+        }
+      },
+      "improvement_suggestions": [
+        {
+          "section": "All",
+          "issue": "No proposal sections detected",
+          "suggestion": "Please provide the full proposal content with all 13 mandatory sections for a thorough quality assurance review.",
+          "priority": "high"
+        }
+      ],
+      "approval_status": "rejected",
+      "reviewer_notes": [
+        "No proposal data was provided. Upload or paste a full sample proposal to enable a detailed review."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Review & Quality Agent",
+      "timestamp": "2024-06-09T12:16:00Z"
+    }
+  }
+}

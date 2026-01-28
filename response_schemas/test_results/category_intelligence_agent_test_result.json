@@ -1,0 +1,111 @@
+{
+  "agent_name": "Category Intelligence Agent",
+  "agent_id": "697a6c59de27522f82687fc8",
+  "test_message": "Apply IT category best practices for a cloud infrastructure RFP with multi-region deployment requirements",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-28T20:12:01.762322",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "category_classification": {
+        "primary_category": "IT",
+        "sub_categories": [
+          "Cloud Infrastructure",
+          "Multi-Region Deployment"
+        ],
+        "region": "Global/Multiple"
+      },
+      "template_structure": {
+        "sections": [
+          "Introduction",
+          "Project Overview",
+          "Scope of Work",
+          "Technical Requirements",
+          "Security and Compliance",
+          "Service Level Agreements (SLAs)",
+          "Deployment and Migration Plan",
+          "Pricing Model",
+          "Governance and Reporting",
+          "Regional Considerations",
+          "Terms and Conditions",
+          "Submission Instructions",
+          "Appendices"
+        ],
+        "mandatory_sections": [
+          "Project Overview",
+          "Scope of Work",
+          "Technical Requirements",
+          "Security and Compliance",
+          "Service Level Agreements (SLAs)",
+          "Regional Considerations",
+          "Terms and Conditions"
+        ],
+        "optional_sections": [
+          "Governance and Reporting",
+          "Appendices",
+          "Deployment and Migration Plan",
+          "Pricing Model"
+        ]
+      },
+      "standard_clauses": [
+        {
+          "clause_id": "IT-CLOUD-SEC-01",
+          "clause_title": "Data Security and Privacy",
+          "clause_content": "The supplier shall ensure all data stored and processed within the cloud infrastructure complies with applicable data protection regulations (e.g., GDPR, CCPA) in every deployment region. Data encryption at rest and in transit is mandatory.",
+          "section": "Security and Compliance"
+        },
+        {
+          "clause_id": "IT-CLOUD-SLA-02",
+          "clause_title": "Availability and Uptime Guarantee",
+          "clause_content": "The service provider shall guarantee a minimum of 99.9% uptime per region with transparent reporting and defined compensation for SLA breaches.",
+          "section": "Service Level Agreements (SLAs)"
+        },
+        {
+          "clause_id": "IT-CLOUD-REGION-03",
+          "clause_title": "Region-specific Data Residency",
+          "clause_content": "All data must remain within the specified geographic boundaries as defined in the multi-region deployment plan, with separate controls for each region.",
+          "section": "Regional Considerations"
+        },
+        {
+          "clause_id": "IT-CLOUD-TRANS-04",
+          "clause_title": "Inter-Region Data Transfer Protocols",
+          "clause_content": "Protocols for inter-region data transfer must be defined and comply with regional and international standards, ensuring end-to-end security and auditability.",
+          "section": "Technical Requirements"
+        },
+        {
+          "clause_id": "IT-CLOUD-MIG-05",
+          "clause_title": "Migration Support and Future Scalability",
+          "clause_content": "Supplier must provide a detailed migration plan and demonstrate the scalability of their solution across multiple regions without service disruption.",
+          "section": "Deployment and Migration Plan"
+        }
+      ],
+      "best_practices": [
+        "Define precise, region-specific requirements for data sovereignty and regulatory compliance.",
+        "Implement redundancy and failover mechanisms in each deployment region.",
+        "Standardize contract language for global cloud service governance and monitoring.",
+        "Specify integration requirements with existing IT systems.",
+        "Request detailed SLAs for each region rather than global averages.",
+        "Require providers to share third-party audit reports (e.g., SOC 2, ISO 27001) for all regions."
+      ],
+      "regional_considerations": [
+        "Account for local data protection laws (e.g., GDPR in the EU, CCPA in California).",
+        "Define region-specific reporting obligations and escalation procedures.",
+        "Request language on localization (e.g., local language support, currency, time zones) in user interfaces and documentation.",
+        "Require clear mapping of service provider\u2019s physical data center locations in every region."
+      ],
+      "recommendations": [
+        "Prioritize suppliers with proven global infrastructure capabilities.",
+        "Include a detailed evaluation matrix for region-specific technical and compliance features.",
+        "Establish regular review cycles to update requirements based on emerging regional regulations.",
+        "Clearly state exit and transition planning requirements, including data export and deletion processes for all regions."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Category Intelligence Agent",
+      "timestamp": "2024-06-13T14:41:39Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"category_classification\": {\n      \"primary_category\": \"IT\",\n      \"sub_categories\": [\"Cloud Infrastructure\", \"Multi-Region Deployment\"],\n      \"region\": \"Global/Multiple\"\n    },\n    \"template_structure\": {\n      \"sections\": [\n        \"Introduction\",\n        \"Project Overview\",\n        \"Scope of Work\",\n        \"Technical Requirements\",\n        \"Security and Compliance\",\n        \"Service Level Agreements (SLAs)\",\n        \"Deployment and Migration Plan\",\n        \"Pricing Model\",\n        \"Governance and Reporting\",\n        \"Regional Considerations\",\n        \"Terms and Conditions\",\n        \"Submission Instructions\",\n        \"Appendices\"\n      ],\n      \"mandatory_sections\": [\n        \"Project Overview\",\n        \"Scope of Work\",\n        \"Technical Requirements\",\n        \"Security and Compliance\",\n        \"Service Level Agreements (SLAs)\",\n        \"Regional Considerations\",\n        \"Terms and Conditions\"\n      ],\n      \"optional_sections\": [\n        \"Governance and Reporting\",\n        \"Appendices\",\n        \"Deployment and Migration Plan\",\n        \"Pricing Model\"\n      ]\n    },\n    \"standard_clauses\": [\n      {\n        \"clause_id\": \"IT-CLOUD-SEC-01\",\n        \"clause_title\": \"Data Security and Privacy\",\n        \"clause_content\": \"The supplier shall ensure all data stored and processed within the cloud infrastructure complies with applicable data protection regulations (e.g., GDPR, CCPA) in every deployment region. Data encryption at rest and in transit is mandatory.\",\n        \"section\": \"Security and Compliance\"\n      },\n      {\n        \"clause_id\": \"IT-CLOUD-SLA-02\",\n        \"clause_title\": \"Availability and Uptime Guarantee\",\n        \"clause_content\": \"The service provider shall guarantee a minimum of 99.9% uptime per region with transparent reporting and defined compensation for SLA breaches.\",\n        \"section\": \"Service Level Agreements (SLAs)\"\n      },\n      {\n        \"clause_id\": \"IT-CLOUD-REGION-03\",\n        \"clause_title\": \"Region-specific Data Residency\",\n        \"clause_content\": \"All data must remain within the specified geographic boundaries as defined in the multi-region deployment plan, with separate controls for each region.\",\n        \"section\": \"Regional Considerations\"\n      },\n      {\n        \"clause_id\": \"IT-CLOUD-TRANS-04\",\n        \"clause_title\": \"Inter-Region Data Transfer Protocols\",\n        \"clause_content\": \"Protocols for inter-region data transfer must be defined and comply with regional and international standards, ensuring end-to-end security and auditability.\",\n        \"section\": \"Technical Requirements\"\n      },\n      {\n        \"clause_id\": \"IT-CLOUD-MIG-05\",\n        \"clause_title\": \"Migration Support and Future Scalability\",\n        \"clause_content\": \"Supplier must provide a detailed migration plan and demonstrate the scalability of their solution across multiple regions without service disruption.\",\n        \"section\": \"Deployment and Migration Plan\"\n      }\n    ],\n    \"best_practices\": [\n      \"Define precise, region-specific requirements for data sovereignty and regulatory compliance.\",\n      \"Implement redundancy and failover mechanisms in each deployment region.\",\n      \"Standardize contract language for global cloud service governance and monitoring.\",\n      \"Specify integration requirements with existing IT systems.\",\n      \"Request detailed SLAs for each region rather than global averages.\",\n      \"Require providers to share third-party audit reports (e.g., SOC 2, ISO 27001) for all regions.\"\n    ],\n    \"regional_considerations\": [\n      \"Account for local data protection laws (e.g., GDPR in the EU, CCPA in California).\",\n      \"Define region-specific reporting obligations and escalation procedures.\",\n      \"Request language on localization (e.g., local language support, currency, time zones) in user interfaces and documentation.\",\n      \"Require clear mapping of service provider\u2019s physical data center locations in every region.\"\n    ],\n    \"recommendations\": [\n      \"Prioritize suppliers with proven global infrastructure capabilities.\",\n      \"Include a detailed evaluation matrix for region-specific technical and compliance features.\",\n      \"Establish regular review cycles to update requirements based on emerging regional regulations.\",\n      \"Clearly state exit and transition planning requirements, including data export and deletion processes for all regions.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Category Intelligence Agent\",\n    \"timestamp\": \"2024-06-13T14:41:39Z\"\n  }\n}"
+}

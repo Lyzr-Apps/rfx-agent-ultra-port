@@ -1,0 +1,118 @@
+{
+  "agent_name": "Review & Quality Agent",
+  "agent_id": "697a6cbade27522f82687fd1",
+  "test_message": "Review this proposal for completeness: IT Infrastructure RFP with 10 sections covering scope, timeline, budget, technical requirements, compliance (SOC2), evaluation criteria, and submission guidelines",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-28T20:13:50.211429",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "completeness_check": {
+        "all_sections_present": false,
+        "missing_sections": [
+          "Executive Summary",
+          "Company Background",
+          "Project Management",
+          "Risk Management",
+          "Appendices"
+        ],
+        "incomplete_sections": [],
+        "completeness_score": 65
+      },
+      "consistency_check": {
+        "contradictions": [],
+        "formatting_issues": [],
+        "consistency_score": 90
+      },
+      "field_validation": {
+        "missing_required_fields": [
+          "Executive Summary",
+          "Company Background",
+          "Project Management",
+          "Risk Management",
+          "Appendices"
+        ],
+        "weak_content_areas": [
+          "Budget section typically benefits from greater detail.",
+          "Technical Requirements could be further elaborated for depth and clarity.",
+          "Compliance (SOC2) section should elaborate on procedures."
+        ],
+        "validation_score": 70
+      },
+      "quality_score": {
+        "overall_score": 72,
+        "breakdown": {
+          "completeness": 65,
+          "consistency": 90,
+          "professionalism": 80,
+          "technical_accuracy": 78,
+          "compliance": 75,
+          "readability": 80
+        }
+      },
+      "improvement_suggestions": [
+        {
+          "section": "Executive Summary",
+          "issue": "Missing section",
+          "suggestion": "Add a concise Executive Summary giving an overview of the proposal, objectives, and anticipated outcomes.",
+          "priority": "high"
+        },
+        {
+          "section": "Company Background",
+          "issue": "Missing section",
+          "suggestion": "Include a section outlining the proposing company\u2019s history, mission, and relevant credentials.",
+          "priority": "high"
+        },
+        {
+          "section": "Project Management",
+          "issue": "Missing section",
+          "suggestion": "Add details on project management approach, roles, and responsibilities.",
+          "priority": "medium"
+        },
+        {
+          "section": "Risk Management",
+          "issue": "Missing section",
+          "suggestion": "Include a risk assessment with mitigation strategies specific to the project's scope.",
+          "priority": "medium"
+        },
+        {
+          "section": "Appendices",
+          "issue": "Missing section",
+          "suggestion": "Provide an appendices section for supporting documentation (e.g., references, additional data, certifications).",
+          "priority": "low"
+        },
+        {
+          "section": "Budget",
+          "issue": "Weak detail",
+          "suggestion": "Break down costs in more detail, including clear allocation and justifications.",
+          "priority": "medium"
+        },
+        {
+          "section": "Technical Requirements",
+          "issue": "Lacks depth",
+          "suggestion": "Expand technical requirements to ensure full clarity for vendors.",
+          "priority": "medium"
+        },
+        {
+          "section": "Compliance (SOC2)",
+          "issue": "Thin content",
+          "suggestion": "Provide specific SOC2 controls, procedures, and documentation expectations.",
+          "priority": "medium"
+        }
+      ],
+      "approval_status": "needs_revision",
+      "reviewer_notes": [
+        "Proposal is missing several critical sections required for a complete RFP.",
+        "Some existing sections could be expanded for detail and clarity.",
+        "Recommend major revisions to achieve a comprehensive and professional submission."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Review & Quality Agent",
+      "timestamp": "2024-06-10T15:02:39Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"completeness_check\": {\n      \"all_sections_present\": false,\n      \"missing_sections\": [\n        \"Executive Summary\",\n        \"Company Background\",\n        \"Project Management\",\n        \"Risk Management\",\n        \"Appendices\"\n      ],\n      \"incomplete_sections\": [],\n      \"completeness_score\": 65\n    },\n    \"consistency_check\": {\n      \"contradictions\": [],\n      \"formatting_issues\": [],\n      \"consistency_score\": 90\n    },\n    \"field_validation\": {\n      \"missing_required_fields\": [\n        \"Executive Summary\",\n        \"Company Background\",\n        \"Project Management\",\n        \"Risk Management\",\n        \"Appendices\"\n      ],\n      \"weak_content_areas\": [\n        \"Budget section typically benefits from greater detail.\",\n        \"Technical Requirements could be further elaborated for depth and clarity.\",\n        \"Compliance (SOC2) section should elaborate on procedures.\"\n      ],\n      \"validation_score\": 70\n    },\n    \"quality_score\": {\n      \"overall_score\": 72,\n      \"breakdown\": {\n        \"completeness\": 65,\n        \"consistency\": 90,\n        \"professionalism\": 80,\n        \"technical_accuracy\": 78,\n        \"compliance\": 75,\n        \"readability\": 80\n      }\n    },\n    \"improvement_suggestions\": [\n      {\n        \"section\": \"Executive Summary\",\n        \"issue\": \"Missing section\",\n        \"suggestion\": \"Add a concise Executive Summary giving an overview of the proposal, objectives, and anticipated outcomes.\",\n        \"priority\": \"high\"\n      },\n      {\n        \"section\": \"Company Background\",\n        \"issue\": \"Missing section\",\n        \"suggestion\": \"Include a section outlining the proposing company\u2019s history, mission, and relevant credentials.\",\n        \"priority\": \"high\"\n      },\n      {\n        \"section\": \"Project Management\",\n        \"issue\": \"Missing section\",\n        \"suggestion\": \"Add details on project management approach, roles, and responsibilities.\",\n        \"priority\": \"medium\"\n      },\n      {\n        \"section\": \"Risk Management\",\n        \"issue\": \"Missing section\",\n        \"suggestion\": \"Include a risk assessment with mitigation strategies specific to the project's scope.\",\n        \"priority\": \"medium\"\n      },\n      {\n        \"section\": \"Appendices\",\n        \"issue\": \"Missing section\",\n        \"suggestion\": \"Provide an appendices section for supporting documentation (e.g., references, additional data, certifications).\",\n        \"priority\": \"low\"\n      },\n      {\n        \"section\": \"Budget\",\n        \"issue\": \"Weak detail\",\n        \"suggestion\": \"Break down costs in more detail, including clear allocation and justifications.\",\n        \"priority\": \"medium\"\n      },\n      {\n        \"section\": \"Technical Requirements\",\n        \"issue\": \"Lacks depth\",\n        \"suggestion\": \"Expand technical requirements to ensure full clarity for vendors.\",\n        \"priority\": \"medium\"\n      },\n      {\n        \"section\": \"Compliance (SOC2)\",\n        \"issue\": \"Thin content\",\n        \"suggestion\": \"Provide specific SOC2 controls, procedures, and documentation expectations.\",\n        \"priority\": \"medium\"\n      }\n    ],\n    \"approval_status\": \"needs_revision\",\n    \"reviewer_notes\": [\n      \"Proposal is missing several critical sections required for a complete RFP.\",\n      \"Some existing sections could be expanded for detail and clarity.\",\n      \"Recommend major revisions to achieve a comprehensive and professional submission.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Review & Quality Agent\",\n    \"timestamp\": \"2024-06-10T15:02:39Z\"\n  }\n}"
+}

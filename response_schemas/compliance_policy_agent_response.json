@@ -1,0 +1,108 @@
+{
+  "agent_name": "Compliance & Policy Agent",
+  "agent_id": "697a6c73e9dfd004f50c98c9",
+  "agent_purpose": "analyzer",
+  "description": "Ensures regulatory compliance by providing regulatory requirements, legal clauses, policy requirements, ESG standards, and risk assessment",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "regulatory_requirements": [
+        "any"
+      ],
+      "legal_clauses": [
+        "any"
+      ],
+      "policy_requirements": [
+        "any"
+      ],
+      "esg_standards": [
+        "any"
+      ],
+      "compliance_gaps": [
+        "string"
+      ],
+      "conflicts": [
+        "any"
+      ],
+      "risk_assessment": {
+        "risk_level": "string",
+        "identified_risks": [
+          "string"
+        ],
+        "mitigation_strategies": [
+          "string"
+        ]
+      },
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "regulatory_requirements": [],
+      "legal_clauses": [],
+      "policy_requirements": [],
+      "esg_standards": [],
+      "compliance_gaps": [
+        "Insufficient data provided for compliance analysis. Please provide detailed sample data or a policy/document sample for full assessment."
+      ],
+      "conflicts": [],
+      "risk_assessment": {
+        "risk_level": "high",
+        "identified_risks": [
+          "Inability to identify compliance obligations or recommend clauses due to lack of analyzable content."
+        ],
+        "mitigation_strategies": [
+          "Provide compliant data sample, policy, or documentation to enable regulatory, legal, and policy analysis."
+        ]
+      },
+      "recommendations": [
+        "Submit a comprehensive data or document sample to enable compliance and regulatory review.",
+        "Ensure future input includes relevant context such as business use case, location, industry, and data types involved."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance & Policy Agent",
+      "timestamp": "2024-06-14T12:07:24Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T20:12:40.246018",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "regulatory_requirements": [],
+      "legal_clauses": [],
+      "policy_requirements": [],
+      "esg_standards": [],
+      "compliance_gaps": [
+        "Insufficient data provided for compliance analysis. Please provide detailed sample data or a policy/document sample for full assessment."
+      ],
+      "conflicts": [],
+      "risk_assessment": {
+        "risk_level": "high",
+        "identified_risks": [
+          "Inability to identify compliance obligations or recommend clauses due to lack of analyzable content."
+        ],
+        "mitigation_strategies": [
+          "Provide compliant data sample, policy, or documentation to enable regulatory, legal, and policy analysis."
+        ]
+      },
+      "recommendations": [
+        "Submit a comprehensive data or document sample to enable compliance and regulatory review.",
+        "Ensure future input includes relevant context such as business use case, location, industry, and data types involved."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance & Policy Agent",
+      "timestamp": "2024-06-14T12:07:24Z"
+    }
+  }
+}

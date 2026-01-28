@@ -1,0 +1,169 @@
+{
+  "agent_name": "Drafting Agent",
+  "agent_id": "697a6c91de27522f82687fd0",
+  "agent_purpose": "custom",
+  "description": "Generates comprehensive proposal content with executive summary, scope of work, timeline, team resources, technical specifications, pricing, compliance, and quality assurance sections",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "proposal_content": {
+        "executive_summary": "string",
+        "understanding_of_requirements": "string",
+        "proposed_solution": "string",
+        "scope_of_work": "string",
+        "timeline_and_milestones": "string",
+        "team_and_resources": "string",
+        "technical_specifications": "string",
+        "pricing_and_terms": "string",
+        "compliance_and_certifications": "string",
+        "risk_management": "string",
+        "quality_assurance": "string",
+        "references_and_case_studies": "string",
+        "terms_and_conditions": "string"
+      },
+      "tone_settings": {
+        "formality": "string",
+        "style": "string"
+      },
+      "word_count": {
+        "total": "number",
+        "by_section": {
+          "executive_summary": "number",
+          "understanding_of_requirements": "number",
+          "proposed_solution": "number",
+          "scope_of_work": "number",
+          "timeline_and_milestones": "number",
+          "team_and_resources": "number",
+          "technical_specifications": "number",
+          "pricing_and_terms": "number",
+          "compliance_and_certifications": "number",
+          "risk_management": "number",
+          "quality_assurance": "number",
+          "references_and_case_studies": "number",
+          "terms_and_conditions": "number"
+        }
+      },
+      "recommendations": [
+        "string"
+      ],
+      "modification_notes": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "proposal_content": {
+        "executive_summary": "This proposal outlines a comprehensive solution designed to address the client\u2019s objectives and deliver measurable results. Our approach leverages proven methodologies and a skilled team to ensure successful project execution from inception to completion.",
+        "understanding_of_requirements": "We understand that the client requires an integrated solution that addresses key operational challenges, enhances efficiency, and aligns with strategic goals. The requirements include timely delivery, cost-effectiveness, and adherence to industry standards.",
+        "proposed_solution": "Our proposed solution involves a phased implementation, utilizing the latest tools and best practices tailored to the client's unique needs. We will provide dedicated support, continuous communication, and flexibility to adapt as requirements evolve.",
+        "scope_of_work": "The scope covers project planning, execution, monitoring, and post-implementation support. Key activities include requirements analysis, solution design, development, testing, deployment, and training.",
+        "timeline_and_milestones": "The project will span 6 months, with key milestones including project kickoff, requirements finalization (Month 1), design and development (Months 2-4), testing and QA (Month 5), deployment and training (Month 6), and final review.",
+        "team_and_resources": "Our team comprises experienced project managers, subject matter experts, developers, and support staff. Resources include cutting-edge software, secure infrastructure, and dedicated client support throughout the engagement.",
+        "technical_specifications": "The solution will utilize scalable architecture, robust security measures, and interoperable technologies. Detailed specifications will be defined during the discovery phase to ensure full alignment with client environments.",
+        "pricing_and_terms": "Pricing is based on a fixed-fee model, with transparent milestones and payment terms. A detailed breakdown will be provided in the commercial agreement, ensuring clarity and mutual understanding.",
+        "compliance_and_certifications": "We adhere to all relevant regulatory standards and maintain certifications in quality management, data security, and industry-specific compliance.",
+        "risk_management": "A proactive risk management strategy will be in place, including regular assessments, mitigation plans, and contingency measures to address potential project challenges.",
+        "quality_assurance": "Comprehensive QA protocols, peer reviews, and user acceptance testing will ensure deliverables meet or exceed quality expectations. Continuous improvement processes are embedded in our workflow.",
+        "references_and_case_studies": "We have successfully delivered similar solutions to clients in related sectors. Detailed case studies and reference contacts are available upon request to demonstrate our proven track record.",
+        "terms_and_conditions": "Standard terms and conditions apply, including confidentiality, intellectual property rights, service levels, and dispute resolution processes. A formal contract will outline all agreed-upon conditions."
+      },
+      "tone_settings": {
+        "formality": "formal",
+        "style": "professional, concise, and client-focused"
+      },
+      "word_count": {
+        "total": 405,
+        "by_section": {
+          "executive_summary": 36,
+          "understanding_of_requirements": 32,
+          "proposed_solution": 36,
+          "scope_of_work": 32,
+          "timeline_and_milestones": 43,
+          "team_and_resources": 33,
+          "technical_specifications": 30,
+          "pricing_and_terms": 30,
+          "compliance_and_certifications": 23,
+          "risk_management": 25,
+          "quality_assurance": 28,
+          "references_and_case_studies": 30,
+          "terms_and_conditions": 27
+        }
+      },
+      "recommendations": [
+        "Customize each section with client-specific details for higher impact.",
+        "Include visual timelines or charts for milestone clarity.",
+        "Provide more granular breakdowns of team roles and resource allocation."
+      ],
+      "modification_notes": [
+        "Sample content is generic and intended for demonstration; adapt with project-specific information for real proposals."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Drafting Agent",
+      "timestamp": "2024-06-15T14:21:30Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T20:13:33.858088",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "proposal_content": {
+        "executive_summary": "This proposal outlines a comprehensive solution designed to address the client\u2019s objectives and deliver measurable results. Our approach leverages proven methodologies and a skilled team to ensure successful project execution from inception to completion.",
+        "understanding_of_requirements": "We understand that the client requires an integrated solution that addresses key operational challenges, enhances efficiency, and aligns with strategic goals. The requirements include timely delivery, cost-effectiveness, and adherence to industry standards.",
+        "proposed_solution": "Our proposed solution involves a phased implementation, utilizing the latest tools and best practices tailored to the client's unique needs. We will provide dedicated support, continuous communication, and flexibility to adapt as requirements evolve.",
+        "scope_of_work": "The scope covers project planning, execution, monitoring, and post-implementation support. Key activities include requirements analysis, solution design, development, testing, deployment, and training.",
+        "timeline_and_milestones": "The project will span 6 months, with key milestones including project kickoff, requirements finalization (Month 1), design and development (Months 2-4), testing and QA (Month 5), deployment and training (Month 6), and final review.",
+        "team_and_resources": "Our team comprises experienced project managers, subject matter experts, developers, and support staff. Resources include cutting-edge software, secure infrastructure, and dedicated client support throughout the engagement.",
+        "technical_specifications": "The solution will utilize scalable architecture, robust security measures, and interoperable technologies. Detailed specifications will be defined during the discovery phase to ensure full alignment with client environments.",
+        "pricing_and_terms": "Pricing is based on a fixed-fee model, with transparent milestones and payment terms. A detailed breakdown will be provided in the commercial agreement, ensuring clarity and mutual understanding.",
+        "compliance_and_certifications": "We adhere to all relevant regulatory standards and maintain certifications in quality management, data security, and industry-specific compliance.",
+        "risk_management": "A proactive risk management strategy will be in place, including regular assessments, mitigation plans, and contingency measures to address potential project challenges.",
+        "quality_assurance": "Comprehensive QA protocols, peer reviews, and user acceptance testing will ensure deliverables meet or exceed quality expectations. Continuous improvement processes are embedded in our workflow.",
+        "references_and_case_studies": "We have successfully delivered similar solutions to clients in related sectors. Detailed case studies and reference contacts are available upon request to demonstrate our proven track record.",
+        "terms_and_conditions": "Standard terms and conditions apply, including confidentiality, intellectual property rights, service levels, and dispute resolution processes. A formal contract will outline all agreed-upon conditions."
+      },
+      "tone_settings": {
+        "formality": "formal",
+        "style": "professional, concise, and client-focused"
+      },
+      "word_count": {
+        "total": 405,
+        "by_section": {
+          "executive_summary": 36,
+          "understanding_of_requirements": 32,
+          "proposed_solution": 36,
+          "scope_of_work": 32,
+          "timeline_and_milestones": 43,
+          "team_and_resources": 33,
+          "technical_specifications": 30,
+          "pricing_and_terms": 30,
+          "compliance_and_certifications": 23,
+          "risk_management": 25,
+          "quality_assurance": 28,
+          "references_and_case_studies": 30,
+          "terms_and_conditions": 27
+        }
+      },
+      "recommendations": [
+        "Customize each section with client-specific details for higher impact.",
+        "Include visual timelines or charts for milestone clarity.",
+        "Provide more granular breakdowns of team roles and resource allocation."
+      ],
+      "modification_notes": [
+        "Sample content is generic and intended for demonstration; adapt with project-specific information for real proposals."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Drafting Agent",
+      "timestamp": "2024-06-15T14:21:30Z"
+    }
+  }
+}

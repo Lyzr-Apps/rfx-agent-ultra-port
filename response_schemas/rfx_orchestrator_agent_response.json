@@ -1,0 +1,110 @@
+{
+  "agent_name": "RFX Orchestrator Agent",
+  "agent_id": "697a6ce0661cf9629c803471",
+  "agent_purpose": "manager",
+  "description": "Orchestrates the end-to-end proposal generation workflow, coordinating sub-agents and aggregating their outputs into a final proposal with workflow status tracking",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "workflow_status": "string",
+      "current_step": "string",
+      "completed_steps": [
+        "any"
+      ],
+      "pending_steps": [
+        "string"
+      ],
+      "aggregated_proposal": {
+        "requirements": {},
+        "category_intelligence": {},
+        "compliance": {},
+        "draft_content": {},
+        "quality_review": {}
+      },
+      "final_proposal": {
+        "title": "string",
+        "sections": {},
+        "metadata": {}
+      },
+      "next_actions": [
+        "string"
+      ],
+      "user_message": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "workflow_status": "requirements_extraction",
+      "current_step": "Awaiting RFX or proposal request document upload",
+      "completed_steps": [],
+      "pending_steps": [
+        "intelligence_gathering",
+        "drafting",
+        "review",
+        "complete"
+      ],
+      "aggregated_proposal": {
+        "requirements": {},
+        "category_intelligence": {},
+        "compliance": {},
+        "draft_content": {},
+        "quality_review": {}
+      },
+      "final_proposal": {
+        "title": "",
+        "sections": {},
+        "metadata": {}
+      },
+      "next_actions": [
+        "Please upload the RFX or proposal request document (PDF, DOCX, XLSX, or TXT) to continue the proposal workflow."
+      ],
+      "user_message": "No RFX or proposal request document was provided. Please upload your RFX or proposal request so we can extract the requirements and continue the proposal generation process."
+    },
+    "metadata": {
+      "agent_name": "RFX Orchestrator Agent",
+      "timestamp": "2024-06-14T02:55:37Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T20:16:46.354185",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "workflow_status": "requirements_extraction",
+      "current_step": "Awaiting RFX or proposal request document upload",
+      "completed_steps": [],
+      "pending_steps": [
+        "intelligence_gathering",
+        "drafting",
+        "review",
+        "complete"
+      ],
+      "aggregated_proposal": {
+        "requirements": {},
+        "category_intelligence": {},
+        "compliance": {},
+        "draft_content": {},
+        "quality_review": {}
+      },
+      "final_proposal": {
+        "title": "",
+        "sections": {},
+        "metadata": {}
+      },
+      "next_actions": [
+        "Please upload the RFX or proposal request document (PDF, DOCX, XLSX, or TXT) to continue the proposal workflow."
+      ],
+      "user_message": "No RFX or proposal request document was provided. Please upload your RFX or proposal request so we can extract the requirements and continue the proposal generation process."
+    },
+    "metadata": {
+      "agent_name": "RFX Orchestrator Agent",
+      "timestamp": "2024-06-14T02:55:37Z"
+    }
+  }
+}

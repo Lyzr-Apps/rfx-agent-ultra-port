@@ -1,0 +1,48 @@
+{
+  "agent_name": "Requirement Extraction Agent",
+  "agent_id": "697a6c3cde27522f82687fc7",
+  "test_message": "Extract requirements from this RFP: We need cloud hosting services for our e-commerce platform, budget $200K, must support 10K concurrent users, GDPR compliant, 3-month implementation",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-28T20:10:18.187995",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "extracted_fields": {
+        "category": "IT - Cloud Hosting Services",
+        "scope": "Provision of cloud hosting services for an e-commerce platform capable of supporting 10,000 concurrent users.",
+        "budget": "$200,000",
+        "timeline": "3-month implementation period",
+        "compliance_needs": [
+          "GDPR compliant"
+        ],
+        "evaluation_criteria": [],
+        "submission_requirements": []
+      },
+      "missing_inputs": [
+        "Evaluation criteria for proposal selection",
+        "Detailed submission requirements (format, documents needed, submission method)",
+        "Service level agreements (SLAs) or uptime requirements",
+        "Required certifications or security standards beyond GDPR",
+        "Details on expected deliverables (e.g., migration support, ongoing management)",
+        "Contact information for queries"
+      ],
+      "clarifying_questions": [
+        "What are the evaluation criteria for selecting the cloud hosting provider?",
+        "What documents and format are required for proposal submission?",
+        "Are there specific SLAs or uptime requirements for the hosting services?",
+        "Are there additional compliance or security certifications required (e.g., ISO27001, SOC 2)?",
+        "Is migration support, ongoing management, or technical support included in the scope?",
+        "Who is the point of contact for questions regarding the RFP?"
+      ],
+      "document_summary": "The RFP requests cloud hosting services for an e-commerce platform with a budget of $200,000, the capability to handle 10,000 concurrent users, mandatory GDPR compliance, and a 3-month implementation timeline. Specific evaluation and submission requirements, along with technical and service details, are not provided.",
+      "confidence_score": 0.85
+    },
+    "metadata": {
+      "agent_name": "Requirement Extraction Agent",
+      "timestamp": "2024-06-13T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"extracted_fields\": {\n      \"category\": \"IT - Cloud Hosting Services\",\n      \"scope\": \"Provision of cloud hosting services for an e-commerce platform capable of supporting 10,000 concurrent users.\",\n      \"budget\": \"$200,000\",\n      \"timeline\": \"3-month implementation period\",\n      \"compliance_needs\": [\"GDPR compliant\"],\n      \"evaluation_criteria\": [],\n      \"submission_requirements\": []\n    },\n    \"missing_inputs\": [\n      \"Evaluation criteria for proposal selection\",\n      \"Detailed submission requirements (format, documents needed, submission method)\",\n      \"Service level agreements (SLAs) or uptime requirements\",\n      \"Required certifications or security standards beyond GDPR\",\n      \"Details on expected deliverables (e.g., migration support, ongoing management)\",\n      \"Contact information for queries\"\n    ],\n    \"clarifying_questions\": [\n      \"What are the evaluation criteria for selecting the cloud hosting provider?\",\n      \"What documents and format are required for proposal submission?\",\n      \"Are there specific SLAs or uptime requirements for the hosting services?\",\n      \"Are there additional compliance or security certifications required (e.g., ISO27001, SOC 2)?\",\n      \"Is migration support, ongoing management, or technical support included in the scope?\",\n      \"Who is the point of contact for questions regarding the RFP?\"\n    ],\n    \"document_summary\": \"The RFP requests cloud hosting services for an e-commerce platform with a budget of $200,000, the capability to handle 10,000 concurrent users, mandatory GDPR compliance, and a 3-month implementation timeline. Specific evaluation and submission requirements, along with technical and service details, are not provided.\",\n    \"confidence_score\": 0.85\n  },\n  \"metadata\": {\n    \"agent_name\": \"Requirement Extraction Agent\",\n    \"timestamp\": \"2024-06-13T12:00:00Z\"\n  }\n}"
+}
