@@ -34,7 +34,7 @@ import {
   Brain,
   Sparkles
 } from 'lucide-react'
-import { callAIAgent } from '@/lib/aiAgent'
+import { callAIAgent, uploadFiles } from '@/lib/aiAgent'
 import { cn } from '@/lib/utils'
 
 // ============================================
@@ -190,6 +190,7 @@ interface ChatMessage {
   timestamp: Date
   agentName?: string
   isStreaming?: boolean
+  hasError?: boolean
 }
 
 // Proposal Interface
@@ -204,6 +205,8 @@ interface Proposal {
   lastModified: Date
   content?: DraftingResult
   qualityScore?: number
+  orchestratorData?: OrchestratorResult
+  qualityData?: ReviewQualityResult
 }
 
 // Agent IDs
@@ -217,14 +220,18 @@ const AGENT_IDS = {
 }
 
 // ============================================
-// SUB-COMPONENTS (defined outside Home)
+// SUB-COMPONENTS
 // ============================================
 
-function QuickActionChip({ icon: Icon, label, onClick }: { icon: any; label: string; onClick: () => void }) {
+function QuickActionChip({ icon: Icon, label, onClick, disabled }: { icon: any; label: string; onClick: () => void; disabled?: boolean }) {
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-2 px-4 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-full text-sm text-blue-700 transition-colors"
+      disabled={disabled}
+      className={cn(
+        "flex items-center gap-2 px-4 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-full text-sm text-blue-700 transition-colors",
+        disabled && "opacity-50 cursor-not-allowed"
+      )}
     >
       <Icon className="w-4 h-4" />
       <span>{label}</span>
@@ -240,12 +247,17 @@ function ChatBubble({ message, isUser }: { message: ChatMessage; isUser: boolean
           <Sparkles className="w-4 h-4 text-white" />
         </div>
       )}
-      <div className={cn('max-w-[70%] rounded-lg px-4 py-3', isUser ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-900')}>
+      <div className={cn(
+        'max-w-[70%] rounded-lg px-4 py-3',
+        isUser ? 'bg-blue-600 text-white' : message.hasError ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-gray-100 text-gray-900'
+      )}>
         {!isUser && message.agentName && (
-          <div className="text-xs font-semibold mb-1 text-blue-600">{message.agentName}</div>
+          <div className={cn("text-xs font-semibold mb-1", message.hasError ? 'text-red-700' : 'text-blue-600')}>
+            {message.agentName}
+          </div>
         )}
         <div className="text-sm whitespace-pre-wrap">{message.content}</div>
-        <div className={cn('text-xs mt-1', isUser ? 'text-blue-100' : 'text-gray-500')}>
+        <div className={cn('text-xs mt-1', isUser ? 'text-blue-100' : message.hasError ? 'text-red-500' : 'text-gray-500')}>
           {message.timestamp.toLocaleTimeString()}
         </div>
       </div>
@@ -298,46 +310,6 @@ function ProposalCard({ proposal, onClick }: { proposal: Proposal; onClick: () =
   )
 }
 
-function SectionProgressIndicator({ sections, currentSection }: { sections: string[]; currentSection: string }) {
-  return (
-    <div className="space-y-2">
-      {sections.map((section, index) => {
-        const isComplete = sections.indexOf(currentSection) > index
-        const isCurrent = section === currentSection
-        const isPending = sections.indexOf(currentSection) < index
-
-        return (
-          <div key={section} className="flex items-center gap-3">
-            <div className={cn(
-              'w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0',
-              isComplete ? 'bg-green-500' : isCurrent ? 'bg-blue-500' : 'bg-gray-300'
-            )}>
-              {isComplete ? (
-                <Check className="w-4 h-4 text-white" />
-              ) : isCurrent ? (
-                <Loader2 className="w-4 h-4 text-white animate-spin" />
-              ) : (
-                <span className="text-xs text-white">{index + 1}</span>
-              )}
-            </div>
-            <div className="flex-1">
-              <div className={cn(
-                'text-sm font-medium',
-                isComplete ? 'text-green-700' : isCurrent ? 'text-blue-700' : 'text-gray-500'
-              )}>
-                {section}
-              </div>
-              {isCurrent && (
-                <div className="text-xs text-gray-500 mt-1">Generating...</div>
-              )}
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
 function ProposalPreview({ proposal }: { proposal: Proposal | null }) {
   if (!proposal || !proposal.content) {
     return (
@@ -345,6 +317,7 @@ function ProposalPreview({ proposal }: { proposal: Proposal | null }) {
         <div className="text-center">
           <FileText className="w-12 h-12 mx-auto mb-3 text-gray-300" />
           <p className="text-sm">No proposal selected</p>
+          <p className="text-xs mt-2">Generate a proposal to see preview</p>
         </div>
       </div>
     )
@@ -380,6 +353,12 @@ function ProposalPreview({ proposal }: { proposal: Proposal | null }) {
               <FileText className="w-4 h-4" />
               {proposal.content.word_count?.total || 0} words
             </span>
+            {proposal.qualityScore && (
+              <span className="flex items-center gap-1">
+                <CheckCircle className="w-4 h-4" />
+                Quality: {proposal.qualityScore}%
+              </span>
+            )}
           </div>
         </div>
 
@@ -408,6 +387,7 @@ function WorkflowStatusPanel({ orchestratorResponse }: { orchestratorResponse: O
         <div className="text-center">
           <Brain className="w-12 h-12 mx-auto mb-3 text-gray-300" />
           <p className="text-sm">Waiting to start workflow</p>
+          <p className="text-xs mt-2">Start a conversation to begin</p>
         </div>
       </div>
     )
@@ -448,7 +428,7 @@ function WorkflowStatusPanel({ orchestratorResponse }: { orchestratorResponse: O
       <div className="space-y-3">
         {allSteps.map((step, index) => {
           const isComplete = orchestratorResponse.completed_steps?.includes(step)
-          const isCurrent = orchestratorResponse.workflow_status === step
+          const isCurrent = orchestratorResponse.current_step === step
           const isPending = orchestratorResponse.pending_steps?.includes(step)
 
           return (
@@ -507,6 +487,7 @@ function QualityScorePanel({ qualityResponse }: { qualityResponse: ReviewQuality
         <div className="text-center">
           <CheckCircle className="w-12 h-12 mx-auto mb-3 text-gray-300" />
           <p className="text-sm">No quality review available</p>
+          <p className="text-xs mt-2">Generate a proposal first</p>
         </div>
       </div>
     )
@@ -614,39 +595,20 @@ export default function Home() {
     {
       id: '1',
       role: 'agent',
-      content: 'Hello! I\'m your RFX & Proposal Agent. I can help you create professional RFP and RFQ proposals. How would you like to get started?',
+      content: 'Hello! I\'m your RFX & Proposal Agent. I can help you create professional RFP and RFQ proposals. You can:\n\n1. Click "Create RFP" or "Create RFQ" to start\n2. Upload your requirements document\n3. Chat with me to generate custom proposals\n\nHow would you like to get started?',
       timestamp: new Date(),
       agentName: 'RFX Orchestrator'
     }
   ])
   const [inputValue, setInputValue] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [uploadedAssets, setUploadedAssets] = useState<string[]>([])
 
   // Proposal state
-  const [proposals, setProposals] = useState<Proposal[]>([
-    {
-      id: '1',
-      name: 'IT Infrastructure Upgrade - TechCorp',
-      customer: 'TechCorp / IT Department',
-      category: 'IT Services',
-      value: '$250,000',
-      status: 'approved',
-      createdDate: new Date('2024-01-15'),
-      lastModified: new Date('2024-01-20')
-    },
-    {
-      id: '2',
-      name: 'Cloud Migration Project - FinanceX',
-      customer: 'FinanceX / Cloud Operations',
-      category: 'Cloud Services',
-      value: '$180,000',
-      status: 'draft',
-      createdDate: new Date('2024-01-18'),
-      lastModified: new Date('2024-01-22')
-    }
-  ])
+  const [proposals, setProposals] = useState<Proposal[]>([])
   const [selectedProposal, setSelectedProposal] = useState<Proposal | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
+  const [currentSessionId] = useState(() => `session_${Date.now()}`)
 
   // Agent response state
   const [orchestratorResponse, setOrchestratorResponse] = useState<OrchestratorResult | null>(null)
@@ -665,41 +627,242 @@ export default function Home() {
   // Quick action handlers
   const handleQuickAction = (action: string) => {
     const actionMessages: Record<string, string> = {
-      'Create RFP': 'I would like to create a new Request for Proposal (RFP)',
-      'Create RFQ': 'I would like to create a new Request for Quotation (RFQ)',
-      'Upload Requirements': 'I will upload my RFX requirements document',
-      'Use Past Proposal': 'I want to use a past proposal as a template'
+      'Create RFP': 'I would like to create a new Request for Proposal (RFP). Please help me generate a comprehensive RFP document.',
+      'Create RFQ': 'I would like to create a new Request for Quotation (RFQ). Please guide me through the process.',
+      'Upload Requirements': 'upload',
+      'Use Past Proposal': 'I want to use a past proposal as a template for a new RFX document.'
     }
 
     const message = actionMessages[action]
-    if (message) {
+    if (message === 'upload') {
+      fileInputRef.current?.click()
+    } else if (message) {
       handleSendMessage(message)
     }
   }
 
   // File upload handler
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
-    if (file) {
-      const newMessage: ChatMessage = {
-        id: Date.now().toString(),
-        role: 'user',
-        content: `📎 Uploaded: ${file.name}`,
-        timestamp: new Date()
-      }
-      setMessages(prev => [...prev, newMessage])
+    if (!file) return
 
-      // Simulate agent response to file upload
-      setTimeout(() => {
-        const agentMessage: ChatMessage = {
+    setIsLoading(true)
+
+    // Add user message
+    const userMessage: ChatMessage = {
+      id: Date.now().toString(),
+      role: 'user',
+      content: `Uploaded file: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`,
+      timestamp: new Date()
+    }
+    setMessages(prev => [...prev, userMessage])
+
+    try {
+      // Upload file
+      const uploadResult = await uploadFiles(file)
+
+      if (uploadResult.success && uploadResult.asset_ids.length > 0) {
+        const assetIds = uploadResult.asset_ids
+        setUploadedAssets(prev => [...prev, ...assetIds])
+
+        // Add agent acknowledgment
+        const ackMessage: ChatMessage = {
           id: (Date.now() + 1).toString(),
           role: 'agent',
-          content: `I've received your file "${file.name}". I'll extract the requirements and begin the proposal generation process. Please give me a moment to analyze the document.`,
+          content: `Great! I've received your file "${file.name}". I'm now extracting the requirements and analyzing the document. This may take a moment...`,
           timestamp: new Date(),
           agentName: 'Requirements Extraction Agent'
         }
+        setMessages(prev => [...prev, ackMessage])
+
+        // Call Requirement Extraction Agent
+        const extractionResult = await callAIAgent(
+          `Extract and analyze requirements from the uploaded document. File: ${file.name}`,
+          AGENT_IDS.REQUIREMENT_EXTRACTION,
+          { session_id: currentSessionId, assets: assetIds }
+        )
+
+        if (extractionResult.success && extractionResult.response?.result) {
+          const extractedData = extractionResult.response.result as RequirementExtractionResult
+
+          let responseText = `I've analyzed your document. Here's what I found:\n\n`
+
+          if (extractedData.document_summary) {
+            responseText += `Summary: ${extractedData.document_summary}\n\n`
+          }
+
+          if (extractedData.extracted_fields) {
+            responseText += `Extracted Information:\n`
+            if (extractedData.extracted_fields.category) responseText += `- Category: ${extractedData.extracted_fields.category}\n`
+            if (extractedData.extracted_fields.scope) responseText += `- Scope: ${extractedData.extracted_fields.scope}\n`
+            if (extractedData.extracted_fields.budget) responseText += `- Budget: ${extractedData.extracted_fields.budget}\n`
+            if (extractedData.extracted_fields.timeline) responseText += `- Timeline: ${extractedData.extracted_fields.timeline}\n`
+          }
+
+          if (extractedData.clarifying_questions && extractedData.clarifying_questions.length > 0) {
+            responseText += `\n\nI have a few questions to create a better proposal:\n`
+            extractedData.clarifying_questions.forEach((q, i) => {
+              responseText += `${i + 1}. ${q}\n`
+            })
+          }
+
+          const extractionMessage: ChatMessage = {
+            id: (Date.now() + 2).toString(),
+            role: 'agent',
+            content: responseText,
+            timestamp: new Date(),
+            agentName: 'Requirements Extraction Agent'
+          }
+          setMessages(prev => [...prev, extractionMessage])
+
+          // Now call orchestrator to begin full workflow
+          await processOrchestratorWorkflow('Generate a complete proposal based on the extracted requirements from the uploaded document.', assetIds)
+        } else {
+          throw new Error(extractionResult.error || 'Failed to extract requirements')
+        }
+      } else {
+        throw new Error(uploadResult.error || 'Upload failed')
+      }
+    } catch (error) {
+      console.error('File upload error:', error)
+      const errorMessage: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'agent',
+        content: `I encountered an error processing your file: ${error instanceof Error ? error.message : 'Unknown error'}. Please try again or provide requirements via chat.`,
+        timestamp: new Date(),
+        agentName: 'System',
+        hasError: true
+      }
+      setMessages(prev => [...prev, errorMessage])
+    } finally {
+      setIsLoading(false)
+      event.target.value = ''
+    }
+  }
+
+  // Process orchestrator workflow
+  const processOrchestratorWorkflow = async (message: string, assets?: string[]) => {
+    try {
+      setRightPanelView('workflow')
+      setRightPanelOpen(true)
+
+      // Call RFX Orchestrator Agent
+      const result = await callAIAgent(
+        message,
+        AGENT_IDS.ORCHESTRATOR,
+        { session_id: currentSessionId, assets: assets || uploadedAssets }
+      )
+
+      if (result.success && result.response?.result) {
+        const orchestratorData = result.response.result as OrchestratorResult
+        setOrchestratorResponse(orchestratorData)
+
+        // Extract agent response message
+        const agentMessage: ChatMessage = {
+          id: (Date.now() + 3).toString(),
+          role: 'agent',
+          content: orchestratorData.user_message || 'I\'m processing your request and coordinating with specialized agents to generate your proposal.',
+          timestamp: new Date(),
+          agentName: 'RFX Orchestrator Agent'
+        }
         setMessages(prev => [...prev, agentMessage])
-      }, 1000)
+
+        // If workflow has aggregated proposal with draft content, create proposal
+        if (orchestratorData.aggregated_proposal?.draft_content || orchestratorData.final_proposal) {
+          await generateProposalFromWorkflow(orchestratorData)
+        }
+
+        // Show next actions
+        if (orchestratorData.next_actions && orchestratorData.next_actions.length > 0) {
+          const nextActionsMessage: ChatMessage = {
+            id: (Date.now() + 4).toString(),
+            role: 'agent',
+            content: `Next steps:\n${orchestratorData.next_actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`,
+            timestamp: new Date(),
+            agentName: 'RFX Orchestrator Agent'
+          }
+          setMessages(prev => [...prev, nextActionsMessage])
+        }
+      } else {
+        throw new Error(result.error || 'Orchestrator failed')
+      }
+    } catch (error) {
+      console.error('Orchestrator error:', error)
+      const errorMessage: ChatMessage = {
+        id: Date.now().toString(),
+        role: 'agent',
+        content: `Error: ${error instanceof Error ? error.message : 'Unknown error'}. Please try again.`,
+        timestamp: new Date(),
+        agentName: 'System',
+        hasError: true
+      }
+      setMessages(prev => [...prev, errorMessage])
+    }
+  }
+
+  // Generate proposal from workflow
+  const generateProposalFromWorkflow = async (orchestratorData: OrchestratorResult) => {
+    try {
+      // Call Drafting Agent to get full proposal content
+      const draftingResult = await callAIAgent(
+        'Generate complete proposal content based on the orchestrator workflow results.',
+        AGENT_IDS.DRAFTING,
+        { session_id: currentSessionId, assets: uploadedAssets }
+      )
+
+      if (draftingResult.success && draftingResult.response?.result) {
+        const draftingData = draftingResult.response.result as DraftingResult
+        setCurrentDraft(draftingData)
+
+        // Call Review & Quality Agent
+        const qualityResult = await callAIAgent(
+          'Review and assess the quality of the generated proposal.',
+          AGENT_IDS.REVIEW_QUALITY,
+          { session_id: currentSessionId }
+        )
+
+        let qualityData: ReviewQualityResult | undefined
+        if (qualityResult.success && qualityResult.response?.result) {
+          qualityData = qualityResult.response.result as ReviewQualityResult
+          setCurrentQuality(qualityData)
+        }
+
+        // Extract proposal name from orchestrator or drafting data
+        const proposalName = orchestratorData.final_proposal?.title ||
+                            orchestratorData.aggregated_proposal?.requirements?.category ||
+                            'Generated Proposal'
+
+        // Create new proposal
+        const newProposal: Proposal = {
+          id: Date.now().toString(),
+          name: proposalName,
+          customer: orchestratorData.aggregated_proposal?.requirements?.customer || 'Client',
+          category: orchestratorData.aggregated_proposal?.category_intelligence?.category_classification?.primary_category || 'General',
+          value: orchestratorData.aggregated_proposal?.requirements?.budget || 'TBD',
+          status: 'draft',
+          createdDate: new Date(),
+          lastModified: new Date(),
+          content: draftingData,
+          qualityScore: qualityData?.quality_score?.overall_score || undefined,
+          orchestratorData: orchestratorData,
+          qualityData: qualityData
+        }
+
+        setProposals(prev => [newProposal, ...prev])
+        setSelectedProposal(newProposal)
+        setRightPanelView('preview')
+
+        const successMessage: ChatMessage = {
+          id: Date.now().toString(),
+          role: 'agent',
+          content: `Success! I've generated your proposal "${proposalName}". You can view it in the right panel. The quality score is ${qualityData?.quality_score?.overall_score || 'N/A'}%. Feel free to ask me to make any edits or modifications!`,
+          timestamp: new Date(),
+          agentName: 'Drafting Agent'
+        }
+        setMessages(prev => [...prev, successMessage])
+      }
+    } catch (error) {
+      console.error('Proposal generation error:', error)
     }
   }
 
@@ -720,61 +883,16 @@ export default function Home() {
     setIsLoading(true)
 
     try {
-      // Call RFX Orchestrator Agent
-      const result = await callAIAgent(textToSend, AGENT_IDS.ORCHESTRATOR)
-
-      if (result.success && result.response) {
-        const response = result.response
-
-        // Store orchestrator response
-        if (response.result) {
-          setOrchestratorResponse(response.result as OrchestratorResult)
-        }
-
-        // Add agent response message
-        const agentMessage: ChatMessage = {
-          id: (Date.now() + 1).toString(),
-          role: 'agent',
-          content: response.result?.user_message || response.message || 'I have processed your request.',
-          timestamp: new Date(),
-          agentName: response.metadata?.agent_name || 'RFX Orchestrator Agent'
-        }
-        setMessages(prev => [...prev, agentMessage])
-
-        // Show workflow status in right panel
-        setRightPanelView('workflow')
-        setRightPanelOpen(true)
-
-        // If workflow requests document upload, show next actions
-        if (response.result?.next_actions && response.result.next_actions.length > 0) {
-          const nextActionMessage: ChatMessage = {
-            id: (Date.now() + 2).toString(),
-            role: 'agent',
-            content: `Next steps:\n${response.result.next_actions.join('\n')}`,
-            timestamp: new Date(),
-            agentName: 'RFX Orchestrator Agent'
-          }
-          setMessages(prev => [...prev, nextActionMessage])
-        }
-      } else {
-        // Error handling
-        const errorMessage: ChatMessage = {
-          id: (Date.now() + 1).toString(),
-          role: 'agent',
-          content: result.error || 'Sorry, I encountered an error processing your request. Please try again.',
-          timestamp: new Date(),
-          agentName: 'System'
-        }
-        setMessages(prev => [...prev, errorMessage])
-      }
+      await processOrchestratorWorkflow(textToSend)
     } catch (error) {
       console.error('Error calling agent:', error)
       const errorMessage: ChatMessage = {
-        id: (Date.now() + 1).toString(),
+        id: Date.now().toString(),
         role: 'agent',
         content: 'An unexpected error occurred. Please try again.',
         timestamp: new Date(),
-        agentName: 'System'
+        agentName: 'System',
+        hasError: true
       }
       setMessages(prev => [...prev, errorMessage])
     } finally {
@@ -787,54 +905,51 @@ export default function Home() {
     setSelectedProposal(proposal)
     setRightPanelView('preview')
     setRightPanelOpen(true)
+
+    if (proposal.orchestratorData) {
+      setOrchestratorResponse(proposal.orchestratorData)
+    }
+    if (proposal.qualityData) {
+      setCurrentQuality(proposal.qualityData)
+    }
   }
 
-  // Generate demo proposal
-  const handleGenerateDemoProposal = async () => {
-    setIsLoading(true)
-    setRightPanelView('workflow')
-    setRightPanelOpen(true)
+  // Approve proposal
+  const handleApproveProposal = () => {
+    if (!selectedProposal) return
 
-    try {
-      // Call drafting agent to generate demo proposal
-      const result = await callAIAgent('Provide a sample response', AGENT_IDS.DRAFTING)
+    setProposals(prev =>
+      prev.map(p =>
+        p.id === selectedProposal.id
+          ? { ...p, status: 'approved' as const, lastModified: new Date() }
+          : p
+      )
+    )
 
-      if (result.success && result.response?.result) {
-        const draftingResult = result.response.result as DraftingResult
+    setSelectedProposal(prev => prev ? { ...prev, status: 'approved' } : null)
 
-        // Create new proposal
-        const newProposal: Proposal = {
-          id: Date.now().toString(),
-          name: 'Demo Proposal - Generated',
-          customer: 'Demo Client / Business Unit',
-          category: 'Professional Services',
-          value: '$150,000',
-          status: 'draft',
-          createdDate: new Date(),
-          lastModified: new Date(),
-          content: draftingResult,
-          qualityScore: 85
-        }
-
-        setProposals(prev => [newProposal, ...prev])
-        setSelectedProposal(newProposal)
-        setCurrentDraft(draftingResult)
-        setRightPanelView('preview')
-
-        const successMessage: ChatMessage = {
-          id: Date.now().toString(),
-          role: 'agent',
-          content: 'I\'ve generated a sample proposal for you. You can view it in the right panel. Feel free to ask me to make any edits or modifications!',
-          timestamp: new Date(),
-          agentName: 'Drafting Agent'
-        }
-        setMessages(prev => [...prev, successMessage])
-      }
-    } catch (error) {
-      console.error('Error generating demo proposal:', error)
-    } finally {
-      setIsLoading(false)
+    const approvalMessage: ChatMessage = {
+      id: Date.now().toString(),
+      role: 'agent',
+      content: `Proposal "${selectedProposal.name}" has been approved and locked. You can now export it or create a new version if needed.`,
+      timestamp: new Date(),
+      agentName: 'System'
     }
+    setMessages(prev => [...prev, approvalMessage])
+  }
+
+  // Request edits
+  const handleRequestEdits = () => {
+    if (!selectedProposal) return
+
+    const editMessage: ChatMessage = {
+      id: Date.now().toString(),
+      role: 'agent',
+      content: `What changes would you like me to make to "${selectedProposal.name}"? You can ask me to:\n- Make sections more formal or casual\n- Add specific compliance requirements\n- Change timeline or pricing\n- Modify any section content\n\nJust describe what you need!`,
+      timestamp: new Date(),
+      agentName: 'RFX Orchestrator Agent'
+    }
+    setMessages(prev => [...prev, editMessage])
   }
 
   // Filter proposals
@@ -846,9 +961,7 @@ export default function Home() {
 
   return (
     <div className="h-screen flex bg-gray-50 overflow-hidden">
-      {/* ============================================ */}
       {/* LEFT PANEL - Navigation & Proposal History */}
-      {/* ============================================ */}
       {leftPanelOpen && (
         <div className="w-[280px] bg-white border-r border-gray-200 flex flex-col">
           <div className="p-4 border-b border-gray-200">
@@ -882,13 +995,9 @@ export default function Home() {
             <TabsContent value="chat" className="flex-1 overflow-hidden m-0">
               <ScrollArea className="h-full px-4">
                 <div className="space-y-2 py-2">
-                  <div className="p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
-                    <div className="text-sm font-medium text-gray-900">IT Infrastructure RFP</div>
-                    <div className="text-xs text-gray-500 mt-1">2 hours ago</div>
-                  </div>
-                  <div className="p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
-                    <div className="text-sm font-medium text-gray-900">Cloud Migration RFQ</div>
-                    <div className="text-xs text-gray-500 mt-1">Yesterday</div>
+                  <div className="p-3 bg-gray-50 rounded-lg">
+                    <div className="text-sm font-medium text-gray-900">Current Session</div>
+                    <div className="text-xs text-gray-500 mt-1">{messages.length} messages</div>
                   </div>
                 </div>
               </ScrollArea>
@@ -907,24 +1016,14 @@ export default function Home() {
                   {filteredProposals.length === 0 && (
                     <div className="text-center py-8 text-gray-400">
                       <FileText className="w-12 h-12 mx-auto mb-2" />
-                      <p className="text-sm">No proposals found</p>
+                      <p className="text-sm">No proposals yet</p>
+                      <p className="text-xs mt-1">Start creating one!</p>
                     </div>
                   )}
                 </div>
               </ScrollArea>
             </TabsContent>
           </Tabs>
-
-          <div className="p-4 border-t border-gray-200">
-            <Button
-              onClick={handleGenerateDemoProposal}
-              className="w-full bg-[#1E3A5F] hover:bg-[#2d5a8f]"
-              disabled={isLoading}
-            >
-              <Plus className="w-4 h-4 mr-2" />
-              Generate Demo Proposal
-            </Button>
-          </div>
         </div>
       )}
 
@@ -938,9 +1037,7 @@ export default function Home() {
         </button>
       )}
 
-      {/* ============================================ */}
       {/* CENTER PANEL - Chat Interface */}
-      {/* ============================================ */}
       <div className="flex-1 flex flex-col bg-white">
         {/* Header */}
         <div className="h-16 border-b border-gray-200 flex items-center px-6">
@@ -957,10 +1054,10 @@ export default function Home() {
 
         {/* Quick Action Chips */}
         <div className="p-4 border-b border-gray-100 flex gap-2 flex-wrap">
-          <QuickActionChip icon={FileText} label="Create RFP" onClick={() => handleQuickAction('Create RFP')} />
-          <QuickActionChip icon={FileText} label="Create RFQ" onClick={() => handleQuickAction('Create RFQ')} />
-          <QuickActionChip icon={Upload} label="Upload Requirements" onClick={() => fileInputRef.current?.click()} />
-          <QuickActionChip icon={Copy} label="Use Past Proposal" onClick={() => handleQuickAction('Use Past Proposal')} />
+          <QuickActionChip icon={FileText} label="Create RFP" onClick={() => handleQuickAction('Create RFP')} disabled={isLoading} />
+          <QuickActionChip icon={FileText} label="Create RFQ" onClick={() => handleQuickAction('Create RFQ')} disabled={isLoading} />
+          <QuickActionChip icon={Upload} label="Upload Requirements" onClick={() => handleQuickAction('Upload Requirements')} disabled={isLoading} />
+          <QuickActionChip icon={Copy} label="Use Past Proposal" onClick={() => handleQuickAction('Use Past Proposal')} disabled={isLoading} />
         </div>
 
         {/* Chat Messages */}
@@ -1029,9 +1126,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ============================================ */}
       {/* RIGHT PANEL - Document Preview & Status */}
-      {/* ============================================ */}
       {rightPanelOpen && (
         <div className="w-[400px] bg-white border-l border-gray-200 flex flex-col">
           <div className="h-16 border-b border-gray-200 flex items-center justify-between px-4">
@@ -1059,13 +1154,22 @@ export default function Home() {
           {/* Action Buttons */}
           {selectedProposal && rightPanelView === 'preview' && (
             <div className="p-4 border-t border-gray-200 space-y-2">
-              <Button className="w-full bg-[#1E3A5F] hover:bg-[#2d5a8f]">
+              <Button
+                className="w-full bg-[#1E3A5F] hover:bg-[#2d5a8f]"
+                onClick={handleRequestEdits}
+                disabled={selectedProposal.status === 'approved'}
+              >
                 <Edit className="w-4 h-4 mr-2" />
                 Request Edits
               </Button>
-              <Button variant="outline" className="w-full">
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={handleApproveProposal}
+                disabled={selectedProposal.status === 'approved'}
+              >
                 <Check className="w-4 h-4 mr-2" />
-                Approve Proposal
+                {selectedProposal.status === 'approved' ? 'Approved' : 'Approve Proposal'}
               </Button>
               <div className="flex gap-2">
                 <Button variant="outline" className="flex-1">
